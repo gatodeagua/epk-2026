@@ -241,7 +241,7 @@
 <body>
 
   <header class="hero" id="home">
-    <video class="video-bg" autoplay loop muted playsinline preload="auto">
+    <video class="video-bg" autoplay loop muted playsinline preload="metadata">
       <source src="https://files.catbox.moe/sim0u5.mp4" type="video/mp4">
     </video>
 
@@ -324,16 +324,16 @@
     
     <div class="slider-container">
       <div class="slider-track">
-        <div class="slide-item"><img src="https://i.postimg.cc/YSnTsM4t/000044.jpg" alt="Sloths Live 1"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/g0S1Tmwp/000028.jpg" alt="Sloths Live 2"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/s26bNsBy/000039.jpg" alt="Sloths Live 3"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/hGyN5cJc/000008.jpg" alt="Sloths Live 4"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/xTCZVZzq/Nico-5.jpg" alt="Sloths Live 5"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/YSnTsM4t/000044.jpg" alt="Sloths Live 1"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/g0S1Tmwp/000028.jpg" alt="Sloths Live 2"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/s26bNsBy/000039.jpg" alt="Sloths Live 3"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/hGyN5cJc/000008.jpg" alt="Sloths Live 4"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
-        <div class="slide-item"><img src="https://i.postimg.cc/xTCZVZzq/Nico-5.jpg" alt="Sloths Live 5"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/YSnTsM4t/000044.jpg" alt="Sloths Live 1" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/g0S1Tmwp/000028.jpg" alt="Sloths Live 2" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/s26bNsBy/000039.jpg" alt="Sloths Live 3" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/hGyN5cJc/000008.jpg" alt="Sloths Live 4" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/xTCZVZzq/Nico-5.jpg" alt="Sloths Live 5" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/YSnTsM4t/000044.jpg" alt="Sloths Live 1" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/g0S1Tmwp/000028.jpg" alt="Sloths Live 2" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/s26bNsBy/000039.jpg" alt="Sloths Live 3" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/hGyN5cJc/000008.jpg" alt="Sloths Live 4" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
+        <div class="slide-item"><img src="https://i.postimg.cc/xTCZVZzq/Nico-5.jpg" alt="Sloths Live 5" loading="lazy"><div class="slide-caption">Sløths 2026. Photos by Nico J. Bascompte. All rights reserved.</div></div>
       </div>
     </div>
   </section>
@@ -431,10 +431,12 @@
     // ==========================================
     const merchItems = [
       { id: "for-your-tshirt", name: "For Your T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/vZQwJpc1/Referencia-camiseta.png", available: true },
-      { id: "terraces-tshirt", name: "Terraces T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/6pYy7kSn/Disen-o-sin-ti-tulo.png", available: true },
+      { id: "terraces-tshirt-green", name: "Terraces T-Shirt Green", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/6pYy7kSn/Disen-o-sin-ti-tulo.png", available: true },
+      { id: "terraces-tshirt-brown", name: "Terraces T-Shirt Brown", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/cHTF24y1/TERRACES-T-SHIRT.png", available: true },
       { id: "purple-sloths", name: "Purple Sloths", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/pT9ZcYzb/Camiseta-morada-con-logo-psicode-lico-dorado.png", available: true },
       { id: "terraces-vinyl", name: "Terraces Vinyl", type: "LP 12\"", price: 25, sizes: [], img: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png", available: true },
-      { id: "for-your-totebag", name: "For Your Totebag", type: "Totebag", price: 15, sizes: [], img: "https://i.postimg.cc/SQC0Jy9Q/Referencia-totebag.png", available: true }
+      { id: "for-your-totebag", name: "For Your Totebag", type: "Totebag", price: 15, sizes: [], img: "https://i.postimg.cc/SQC0Jy9Q/Referencia-totebag.png", available: true },
+      { id: "totebag-terraces", name: "Totebag Terraces", type: "Totebag", price: 15, sizes: [], img: "https://i.postimg.cc/85wZ9PQT/TERRACES-TOTEBAG.png", available: true }
     ];
 
     // --- RENDER TOUR ---
@@ -469,7 +471,7 @@
       card.className = "merch-card";
 
       const imgHtml = item.img
-        ? `<img src="${item.img}" alt="${item.name}">`
+        ? `<img src="${item.img}" alt="${item.name}" loading="lazy">`
         : `<div class="merch-placeholder">[ ${item.name} — Photo Soon ]</div>`;
 
       const sizesHtml = item.sizes.length > 0
