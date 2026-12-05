@@ -103,7 +103,7 @@
       transform: translateY(-1px);
     }
     
-    /* PORTADA ESTÁTICA ANCLADA ABAJO (SE VEN LAS PIERNAS) */
+    /* PORTADA ESTÁTICA */
     .hero { 
       min-height: 88vh;
       width: 100%;
@@ -114,10 +114,9 @@
       align-items: center;
       position: relative;
       overflow: hidden;
-      /* Alternativa si decides probar la otra foto: https://i.postimg.cc/sDrQ53Gj/000023.jpg */
       background-image: 
         linear-gradient(to bottom, rgba(11, 11, 13, 0.35) 0%, rgba(11, 11, 13, 0.1) 65%, #0b0b0d 100%),
-        url("https://i.postimg.cc/XvyzMKjT/000032-(1).jpg");
+        url("https://i.postimg.cc/sDrQ53Gj/000023.jpg");
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
@@ -482,7 +481,7 @@
     </div>
   </section>
 
-  <!-- 4. PRESS (SLIDER CON OG:IMAGE AUTOMÁTICA + RESPALDO) -->
+  <!-- 4. PRESS -->
   <section id="press">
     <div class="press-header">
       <h2>Press</h2>
@@ -527,10 +526,11 @@
     const pressItems = [
       {
         outlet: "Ruta 66",
-        type: "Discomático · Review",
+        type: "Album Review",
         title: "SLØTHS – Terraces",
         cta: "Read Article ↗",
-        fallbackImg: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png",
+        img: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png",
+        fetchOg: true,
         url: "https://www.ruta66.es/2026/11/discomatico/sloths-terraces/"
       },
       {
@@ -538,7 +538,8 @@
         type: "Album Review",
         title: "Sløths: 'Terraces'",
         cta: "Read Article ↗",
-        fallbackImg: "https://i.postimg.cc/g0S1Tmwp/000028.jpg",
+        img: "https://i.postimg.cc/XYMrn440/000021.jpg",
+        fetchOg: false,
         url: "https://www.dirtyrock.info/2026/11/sloths-terraces/"
       },
       {
@@ -546,7 +547,8 @@
         type: "Album Review",
         title: "Sløths (CAT) – Terraces",
         cta: "Read Article ↗",
-        fallbackImg: "https://i.postimg.cc/s26bNsBy/000039.jpg",
+        img: "https://i.postimg.cc/LXkTF0qf/SLOTHS-TERRACES.jpg",
+        fetchOg: false,
         url: "https://www.heavystoned.eu/2026/10/16/sl%C3%B8ths-cat-terraces/"
       },
       {
@@ -554,7 +556,8 @@
         type: "Radio Interview",
         title: "SLOTHS, Terraces. Genuïns, honestos... valents.",
         cta: "Listen Episode ↗",
-        fallbackImg: "https://i.postimg.cc/xTCZVZzq/Nico-5.jpg",
+        img: "https://i.postimg.cc/0ygz9PP8/000033.jpg",
+        fetchOg: false,
         url: "https://www.ivoox.com/temple-del-gos-sloths-terraces-genuins-honestos-valents-audios-mp3_rf_184178194_1.html"
       }
     ];
@@ -587,7 +590,7 @@
       card.target = "_blank";
       card.innerHTML = `
         <div class="press-thumb">
-          <img id="press-img-${idx}" src="${item.fallbackImg}" alt="${item.outlet}" loading="lazy">
+          <img id="press-img-${idx}" src="${item.img}" alt="${item.outlet}" loading="lazy">
           <span class="press-badge">${item.type}</span>
         </div>
         <div class="press-body">
@@ -600,18 +603,19 @@
       `;
       pressSlider.appendChild(card);
 
-      // Extrae automáticamente la og:image del enlace y mantiene respaldo si el medio bloquea hotlinking
-      fetch(`https://api.microlink.io/?url=${encodeURIComponent(item.url)}`)
-        .then(res => res.json())
-        .then(data => {
-          const ogUrl = data?.data?.image?.url;
-          if (ogUrl) {
-            const imgEl = document.getElementById(`press-img-${idx}`);
-            imgEl.onerror = () => { imgEl.src = item.fallbackImg; };
-            imgEl.src = ogUrl;
-          }
-        })
-        .catch(() => {});
+      if (item.fetchOg) {
+        fetch(`https://api.microlink.io/?url=${encodeURIComponent(item.url)}`)
+          .then(res => res.json())
+          .then(data => {
+            const ogUrl = data?.data?.image?.url;
+            if (ogUrl) {
+              const imgEl = document.getElementById(`press-img-${idx}`);
+              imgEl.onerror = () => { imgEl.src = item.img; };
+              imgEl.src = ogUrl;
+            }
+          })
+          .catch(() => {});
+      }
     });
 
     document.getElementById("press-prev").addEventListener("click", () => pressSlider.scrollBy({ left: -355, behavior: "smooth" }));
