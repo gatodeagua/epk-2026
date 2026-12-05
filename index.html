@@ -91,10 +91,28 @@
     .merch-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .merch-card:hover .merch-img-box img { transform: scale(1.04); }
     .merch-placeholder { font-size: 0.75rem; color: #555; text-transform: uppercase; letter-spacing: 2px; text-align: center; padding: 20px; }
+
+    /* ETIQUETA PRE-ORDER OPEN */
+    .preorder-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #a659cf;
+      color: #0d0d0d;
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 5px 10px;
+      border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+      z-index: 2;
+      pointer-events: none;
+    }
     
     .merch-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1; justify-content: space-between; }
     .merch-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .merch-title { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #f2f2f2; }
+    .merch-title { font-size: 1.05rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: #f2f2f2; }
     .merch-price { font-size: 1.15rem; font-weight: 900; color: #a659cf; white-space: nowrap; }
     .merch-meta { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
 
@@ -130,7 +148,6 @@
     .contact-link { font-size: 2.5rem; font-weight: 700; color: #fff; text-decoration: none; width: fit-content; transition: color 0.3s; letter-spacing: -1px; word-break: break-all; text-shadow: 0px 2px 10px rgba(0,0,0,0.5); }
     .contact-link:hover { color: #a659cf; }
     
-    .ghost-buttons { display: flex; gap: 20px; margin-top: 60px; flex-wrap: wrap; }
     .ghost-btn { padding: 14px 28px; border: 1px solid #a659cf; color: #a659cf; text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; transition: all 0.3s ease; box-shadow: 0px 4px 10px rgba(0,0,0,0.4); background: transparent; }
     .ghost-btn:hover { background: #a659cf; color: #0d0d0d; box-shadow: 0px 4px 15px rgba(166, 89, 207, 0.4); }
 
@@ -232,7 +249,6 @@
       .slide-item { width: 300px; height: 250px; }
       .slide-caption { font-size: 0.5rem; white-space: normal; padding: 0 10px; }
       .contact-link { font-size: 1.8rem; }
-      .ghost-buttons { margin-top: 40px; }
       .modal-box { padding: 24px; }
       .floating-cart { bottom: 16px; right: 16px; left: 16px; justify-content: center; }
     }
@@ -308,7 +324,7 @@
     <div class="merch-slider" id="merch-slider"></div>
 
     <p class="merch-disclaimer">
-      All items are managed via direct order and are subject to availability and shipping costs. If an item requires a new batch, estimated delivery is 3–4 weeks. We will confirm stock, shipping and payment details manually after your order.
+      All items are managed via direct order and are subject to availability and shipping costs. Pre-order items are produced in limited batches with an estimated delivery of 3–4 weeks. We will confirm stock, shipping and payment details manually after your order.
     </p>
   </section>
 
@@ -344,9 +360,6 @@
     <div class="contact-wrapper">
       <a class="contact-link" href="mailto:contact@sloths.music">Email Us</a>
       <a class="contact-link" href="https://wa.me/+34623068523" target="_blank">WhatsApp Us</a>
-    </div>
-    <div class="ghost-buttons">
-      <a href="/epk" class="ghost-btn">Press / EPK ↗</a>
     </div>
   </section>
 
@@ -416,27 +429,31 @@
     // 2. FECHAS DE BOLOS
     // ==========================================
     const tourDates = [
-      { date: "10 DEC", venue: "Paral·lel 62", extra: "+ The Vil Veins", city: "BCN", ticketUrl: "https://paral-lel62.cat/en/programacio/bandicoot-records-presenta-the-vil-veins-sloths-eng/" },
+      { date: "10 DEC", venue: "PARAL·LEL 62 Club", extra: "+ The Vil Veins", city: "BCN", ticketUrl: "https://paral-lel62.cat/en/programacio/bandicoot-records-presenta-the-vil-veins-sloths-eng/" },
       { date: "27 DEC", venue: "Sala Laut", extra: "Rocksound & Friends", city: "BCN", ticketUrl: "https://mutick.com/e/rocksound-friends" },
-      { date: "22 JAN", venue: "Psycho", extra: "", city: "BCN", ticketUrl: "" },
-      { date: "13 MAR", venue: "Café Classic", extra: "", city: "Delta del Ebro", ticketUrl: "" },
-      { date: "14 MAR", venue: "Sala Because", extra: "", city: "Castellón", ticketUrl: "" },
-      { date: "24 APR", venue: "Garage 1950 Rock and Roll Bar", extra: "", city: "El Prat", ticketUrl: "" },
-      { date: "28 MAY", venue: "Almo2bar", extra: "", city: "BCN", ticketUrl: "" }
+      { date: "22 JAN", venue: "PSYCHO Rock & Roll Club", extra: "", city: "BCN", ticketUrl: "" },
+      { date: "13 MAR", venue: "Cafè Clàssic", extra: "", city: "Deltebre", ticketUrl: "" },
+      { date: "14 MAR", venue: "Because Pop 'n' Roll", extra: "", city: "Castellón", ticketUrl: "" },
+      { date: "24 APR", venue: "Garage 1950's Diner", extra: "", city: "El Prat", ticketUrl: "" },
+      { date: "28 MAY", venue: "Sala Almo2bar", extra: "", city: "BCN", ticketUrl: "" }
     ];
 
     // ==========================================
     // 3. CATÁLOGO DE MERCH
-    // Cambia 'available' a false para marcar como "Temporarily Unavailable"
+    // preOrder: true muestra el cartel "PRE-ORDER OPEN" en la foto
+    // available: false marca como "Temporarily Unavailable"
     // ==========================================
     const merchItems = [
-      { id: "for-your-tshirt", name: "For Your T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/vZQwJpc1/Referencia-camiseta.png", available: true },
-      { id: "terraces-tshirt-green", name: "Terraces T-Shirt Green", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/6pYy7kSn/Disen-o-sin-ti-tulo.png", available: true },
-      { id: "terraces-tshirt-brown", name: "Terraces T-Shirt Brown", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/cHTF24y1/TERRACES-T-SHIRT.png", available: true },
-      { id: "purple-sloths", name: "Purple Sloths", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/pT9ZcYzb/Camiseta-morada-con-logo-psicode-lico-dorado.png", available: true },
-      { id: "terraces-vinyl", name: "Terraces Vinyl", type: "LP 12\"", price: 25, sizes: [], img: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png", available: true },
-      { id: "for-your-totebag", name: "For Your Totebag", type: "Totebag", price: 15, sizes: [], img: "https://i.postimg.cc/SQC0Jy9Q/Referencia-totebag.png", available: true },
-      { id: "totebag-terraces", name: "Totebag Terraces", type: "Totebag", price: 15, sizes: [], img: "https://i.postimg.cc/85wZ9PQT/TERRACES-TOTEBAG.png", available: true }
+      { id: "terraces-vinyl", name: "Terraces Vinyl", type: "LP 12\"", price: 25, sizes: [], img: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png", preOrder: false, available: true },
+      { id: "for-your-tshirt", name: "For Your T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/vZQwJpc1/Referencia-camiseta.png", preOrder: false, available: true },
+      { id: "terraces-tshirt-green", name: "Terraces T-Shirt Green", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/6pYy7kSn/Disen-o-sin-ti-tulo.png", preOrder: false, available: true },
+      { id: "purple-sloths-tshirt", name: "Purple Sløths T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/pT9ZcYzb/Camiseta-morada-con-logo-psicode-lico-dorado.png", preOrder: false, available: true },
+      { id: "terraces-tshirt-brown", name: "Terraces T-Shirt Brown", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/cHTF24y1/TERRACES-T-SHIRT.png", preOrder: false, available: true },
+      { id: "for-your-totebag", name: "For Your Totebag", type: "Totebag", price: 10, sizes: [], img: "https://i.postimg.cc/pXgLXg17/Disen-o-sin-ti-tulo.png", preOrder: true, available: true },
+      { id: "terraces-totebag-green", name: "Terraces Totebag Green", type: "Totebag", price: 10, sizes: [], img: "https://i.postimg.cc/q7chxjW2/TOTEBAG-TERRACES-GREEN.png", preOrder: true, available: true },
+      { id: "black-sloths-jumper", name: "Black Sløths Jumper", type: "Jumper", price: 35, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/htSHGjcc/sloths-jumper.png", preOrder: true, available: true },
+      { id: "terraces-totebag-brown", name: "Terraces Totebag Brown", type: "Totebag", price: 10, sizes: [], img: "https://i.postimg.cc/85wZ9PQT/TERRACES-TOTEBAG.png", preOrder: true, available: true },
+      { id: "sloths-purple-bag", name: "Sløths Purple Bag", type: "Totebag", price: 10, sizes: [], img: "https://i.postimg.cc/7ZmjJkZ3/TOTEBAG-PURPLE-SLOTHS.png", preOrder: true, available: true }
     ];
 
     // --- RENDER TOUR ---
@@ -470,6 +487,7 @@
       const card = document.createElement("div");
       card.className = "merch-card";
 
+      const badgeHtml = item.preOrder ? `<span class="preorder-badge">PRE-ORDER OPEN</span>` : "";
       const imgHtml = item.img
         ? `<img src="${item.img}" alt="${item.name}" loading="lazy">`
         : `<div class="merch-placeholder">[ ${item.name} — Photo Soon ]</div>`;
@@ -480,12 +498,13 @@
            </div>`
         : "";
 
+      const btnLabel = item.preOrder ? "+ Pre-order" : "+ Add to Order";
       const actionBtn = item.available
-        ? `<button type="button" class="add-cart-btn" data-add-item="${item.id}">+ Add to Order</button>`
+        ? `<button type="button" class="add-cart-btn" data-add-item="${item.id}">${btnLabel}</button>`
         : `<button type="button" class="add-cart-btn sold-out" disabled>Temporarily Unavailable</button>`;
 
       card.innerHTML = `
-        <div class="merch-img-box">${imgHtml}</div>
+        <div class="merch-img-box">${badgeHtml}${imgHtml}</div>
         <div class="merch-body">
           <div>
             <div class="merch-title-row">
@@ -542,6 +561,7 @@
           name: item.name,
           size,
           price: item.price,
+          preOrder: item.preOrder,
           qty: 1
         });
       }
@@ -549,7 +569,7 @@
       updateCartUI();
 
       if (btnElement) {
-        const originalText = "+ Add to Order";
+        const originalText = item.preOrder ? "+ Pre-order" : "+ Add to Order";
         btnElement.textContent = "Added ✓";
         btnElement.classList.add("added");
         setTimeout(() => {
@@ -597,13 +617,14 @@
       cart.forEach((entry, index) => {
         const lineTotal = entry.price * entry.qty;
         totalEur += lineTotal;
+        const preTag = entry.preOrder ? " · Pre-order" : "";
 
         const row = document.createElement("div");
         row.className = "cart-item-row";
         row.innerHTML = `
           <div class="cart-item-info">
             <div class="cart-item-name">${entry.name} ${entry.size ? `(${entry.size})` : ""}</div>
-            <div class="cart-item-sub">${entry.price} € each · Subtotal: ${lineTotal} €</div>
+            <div class="cart-item-sub">${entry.price} € each · Subtotal: ${lineTotal} €${preTag}</div>
           </div>
           <div class="cart-item-controls">
             <button type="button" class="qty-btn" data-action="dec" data-idx="${index}">-</button>
@@ -664,7 +685,7 @@
 
       const totalEur = cart.reduce((sum, entry) => sum + (entry.price * entry.qty), 0);
       const summaryLines = cart.map(entry =>
-        `- ${entry.qty}x ${entry.name}${entry.size ? ` (Talla ${entry.size})` : ""} = ${entry.price * entry.qty} €`
+        `- ${entry.qty}x ${entry.name}${entry.size ? ` (Talla ${entry.size})` : ""}${entry.preOrder ? " [PRE-ORDER]" : ""} = ${entry.price * entry.qty} €`
       );
 
       document.getElementById("input-order-details").value = summaryLines.join("\n");
