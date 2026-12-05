@@ -15,7 +15,7 @@
     
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 64px;
+      scroll-padding-top: 68px;
     }
 
     body, html { 
@@ -31,22 +31,27 @@
       50% { transform: translateY(-10px); }
     }
 
+    @keyframes swipeNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
     /* BARRA SUPERIOR FIJA (ESCRITORIO) */
     .site-topbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 64px;
+      height: 68px;
       background: rgba(13, 13, 13, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(166, 89, 207, 0.25);
-      padding: 0 5%;
+      padding: 0 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      gap: 20px;
+      gap: 32px;
     }
     .site-brand-logo {
       display: flex;
@@ -67,11 +72,11 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 42px;
     }
     .site-nav {
       display: flex;
-      gap: 22px;
+      gap: 30px;
       align-items: center;
     }
     .site-nav a {
@@ -81,6 +86,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 1.5px;
+      text-align: left;
       transition: color 0.25s ease;
       white-space: nowrap;
     }
@@ -88,13 +94,13 @@
 
     .nav-divider {
       width: 1px;
-      height: 18px;
-      background: rgba(255, 255, 255, 0.15);
+      height: 20px;
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .nav-socials {
       display: flex;
-      gap: 16px;
+      gap: 22px;
       align-items: center;
     }
     .nav-socials a {
@@ -110,7 +116,7 @@
     
     /* HERO LIMPIO */
     .hero { 
-      height: 100vh; width: 100%; padding-top: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; 
+      height: 100vh; width: 100%; padding-top: 68px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; 
       background-color: rgba(13, 13, 13, 0.8);
     }
     .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; opacity: 0.35; pointer-events: none; }
@@ -155,6 +161,11 @@
     .header-cart-btn { height: 42px; padding: 0 18px; background: transparent; border: 1px solid #a659cf; color: #a659cf; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: all 0.3s ease; }
     .header-cart-btn:hover { background: #a659cf; color: #0d0d0d; }
 
+    /* INDICADOR SWIPE (OCULTO EN DESKTOP) */
+    .merch-swipe-hint {
+      display: none;
+    }
+
     .merch-slider { display: flex; gap: 25px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 20px; scroll-behavior: smooth; }
     .merch-slider::-webkit-scrollbar { display: none; }
 
@@ -198,7 +209,17 @@
     .add-cart-btn.added { background: #f2f2f2; border-color: #f2f2f2; color: #0d0d0d; }
     .add-cart-btn.sold-out { background: transparent; border-color: #333; color: #555; cursor: not-allowed; }
 
-    .merch-disclaimer { margin-top: 25px; font-size: 0.8rem; color: #777; line-height: 1.6; max-width: 750px; border-left: 2px solid #a659cf; padding-left: 15px; }
+    /* TEXTO DE MERCH JUSTIFICADO */
+    .merch-disclaimer {
+      margin-top: 28px;
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.65;
+      width: 100%;
+      text-align: justify;
+      border-left: 2px solid #a659cf;
+      padding-left: 16px;
+    }
 
     /* ABOUT */
     .about-text { font-size: 1.1rem; line-height: 1.6; width: 100%; text-align: justify; margin-bottom: 50px; color: #f2f2f2; font-weight: 400; }
@@ -299,64 +320,77 @@
     .modal-feedback.visible { display: block; }
     .modal-feedback p { margin-bottom: 20px; }
 
-    /* MÓVIL: COLUMNA LATERAL FIJA A LA IZQUIERDA */
+    /* MÓVIL: COLUMNA LATERAL IZQUIERDA CON AIRE Y ALINEADA A LA IZQUIERDA */
     @media (max-width: 768px) { 
       html { scroll-padding-top: 0; }
-      body { padding-left: 68px; }
+      body { padding-left: 86px; }
 
       .site-topbar {
         top: 0;
         left: 0;
-        width: 68px;
+        width: 86px;
         height: 100svh;
-        padding: 16px 4px;
+        padding: 24px 10px 28px 14px;
         flex-direction: column;
-        justify-content: flex-start;
-        align-items: center;
+        justify-content: space-between;
+        align-items: flex-start;
         border-bottom: none;
         border-right: 1px solid rgba(166, 89, 207, 0.25);
-        gap: 16px;
+        gap: 24px;
         overflow-y: auto;
         scrollbar-width: none;
       }
       .site-topbar::-webkit-scrollbar { display: none; }
 
+      .site-brand-logo {
+        width: 100%;
+        justify-content: flex-start;
+      }
       .site-brand-logo img {
         height: auto;
-        width: 54px;
+        width: 58px;
       }
 
       .topbar-right {
         flex-direction: column;
-        align-items: center;
-        gap: 16px;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-grow: 1;
+        gap: 24px;
         width: 100%;
+        padding-top: 8px;
       }
 
       .site-nav {
         flex-direction: column;
-        align-items: center;
-        gap: 12px;
+        align-items: flex-start;
+        gap: 18px;
         width: 100%;
       }
       .site-nav a {
-        font-size: 0.6rem;
-        letter-spacing: 0.8px;
-        text-align: center;
+        font-size: 0.68rem;
+        letter-spacing: 1.2px;
+        text-align: left;
+        width: 100%;
+        display: block;
       }
 
       .nav-divider {
-        width: 24px;
+        width: 28px;
         height: 1px;
+        margin: 4px 0;
       }
 
       .nav-socials {
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 18px;
+        width: 100%;
+        justify-items: start;
+        padding-bottom: 6px;
       }
       .nav-socials a {
-        font-size: 0.95rem;
+        font-size: 1rem;
       }
 
       section { padding: 60px 6%; min-height: auto; }
@@ -369,7 +403,26 @@
       .tour-btn { width: fit-content; margin-top: 6px; }
       .music-grid { grid-template-columns: 1fr; gap: 30px; align-items: start; }
       .spotify iframe { min-height: 400px; }
-      .merch-card { flex: 0 0 70vw; }
+
+      /* INDICADOR DE SWIPE VISIBLE SOLO EN MÓVIL */
+      .merch-header { margin-bottom: 18px; }
+      .merch-swipe-hint {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #a659cf;
+        margin-bottom: 12px;
+      }
+      .merch-swipe-hint i {
+        animation: swipeNudge 1.6s ease-in-out infinite;
+      }
+
+      .merch-card { flex: 0 0 66vw; }
       .merch-controls { display: none; }
       .about-text { font-size: 0.98rem; }
       .statement-text { font-size: 1.7rem; margin-top: 20px; }
@@ -377,7 +430,7 @@
       .slide-caption { font-size: 0.5rem; white-space: normal; padding: 0 10px; }
       .contact-link { font-size: 1.65rem; }
       .modal-box { padding: 22px; }
-      .floating-cart { bottom: 16px; left: 82px; right: 14px; justify-content: center; font-size: 0.78rem; padding: 13px 16px; }
+      .floating-cart { bottom: 16px; left: 100px; right: 14px; justify-content: center; font-size: 0.78rem; padding: 13px 16px; }
     }
   </style>
 </head>
@@ -457,6 +510,11 @@
           <button class="merch-nav-btn" id="merch-next" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
         </div>
       </div>
+    </div>
+
+    <div class="merch-swipe-hint">
+      <span>Swipe</span>
+      <i class="fa-solid fa-arrow-right-long"></i>
     </div>
 
     <div class="merch-slider" id="merch-slider"></div>
