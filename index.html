@@ -13,12 +13,16 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+    }
+
     body, html { 
       font-family: 'Inter', sans-serif; 
       background-color: #0d0d0d; 
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
       color: #f2f2f2; 
-      scroll-behavior: smooth; 
       overflow-x: hidden; 
     }
 
@@ -26,24 +30,70 @@
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
+
+    /* BARRA SUPERIOR FIJA */
+    .site-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: rgba(13, 13, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(166, 89, 207, 0.25);
+      padding: 0 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      gap: 16px;
+    }
+    .site-brand-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .site-brand-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .site-brand-logo:hover img {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+    .site-nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .site-nav a {
+      color: #ccc;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+    .site-nav a:hover { color: #a659cf; }
     
     /* HERO */
     .hero { 
-      height: 100vh; width: 100vw; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; 
+      height: 100vh; width: 100vw; padding-top: 64px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; 
       background-color: rgba(13, 13, 13, 0.8);
     }
     .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; opacity: 0.35; pointer-events: none; }
     
-    .top-socials { display: flex; justify-content: space-between; width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px 10px; z-index: 1; }
+    .top-socials { display: flex; justify-content: space-between; width: 100%; max-width: 600px; margin: 0 auto; padding: 28px 20px 10px; z-index: 1; }
     .top-socials a { color: #a659cf; font-size: 1.4rem; text-decoration: none; transition: color 0.3s ease; filter: drop-shadow(0px 4px 15px rgba(0, 0, 0, 0.9)); }
     .top-socials a:hover { color: #fff; }
     
-    .hero-logo { z-index: 1; display: flex; justify-content: center; align-items: center; flex-grow: 1; pointer-events: none; padding: 0 5%; }
+    .hero-logo { z-index: 1; display: flex; justify-content: center; align-items: center; flex-grow: 1; pointer-events: none; padding: 0 5% 45px; }
     .hero-logo img { width: 100%; max-width: 950px; animation: float 6s ease-in-out infinite; filter: drop-shadow(0px 8px 25px rgba(0, 0, 0, 0.9)); }
-    
-    .bottom-nav { display: flex; justify-content: space-between; width: 100%; max-width: 650px; margin: 0 auto; padding: 10px 20px 40px; z-index: 1; gap: 15px; }
-    .bottom-nav a { color: #a659cf; text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.95rem; letter-spacing: 2px; transition: color 0.3s ease; filter: drop-shadow(0px 4px 15px rgba(0, 0, 0, 0.9)); }
-    .bottom-nav a:hover { color: #fff; }
 
     /* SECCIONES */
     section { min-height: 100vh; padding: 100px 10%; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgba(255, 255, 255, 0.06); }
@@ -229,14 +279,17 @@
     .modal-feedback p { margin-bottom: 20px; }
 
     @media (max-width: 768px) { 
+      html { scroll-padding-top: 56px; }
+      .site-topbar { height: 56px; padding: 0 4%; gap: 10px; }
+      .site-brand-logo img { height: 34px; }
+      .site-nav { gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .site-nav a { font-size: 0.7rem; letter-spacing: 1px; }
       section { padding: 60px 5%; min-height: auto; }
       h2 { margin-bottom: 30px; font-size: 2.2rem; }
       .section-subtitle { margin-top: -20px; margin-bottom: 30px; }
-      .hero { height: 100svh; } 
+      .hero { height: 100svh; padding-top: 56px; } 
       .hero-logo img { width: 95%; max-width: 100%; }
-      .top-socials { padding: 30px 5% 10px; max-width: 100%; gap: 10px; }
-      .bottom-nav { padding: 10px 5% 30px; max-width: 100%; gap: 14px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .bottom-nav a { font-size: 0.75rem; letter-spacing: 1px; white-space: nowrap; }
+      .top-socials { padding: 22px 5% 10px; max-width: 100%; gap: 10px; }
       .tour-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
       .tour-extra { display: block; margin-left: 0; margin-top: 2px; font-size: 0.9rem; }
       .tour-btn { width: fit-content; margin-top: 6px; }
@@ -256,6 +309,20 @@
 </head>
 <body>
 
+  <!-- BARRA SUPERIOR FIJA -->
+  <div class="site-topbar">
+    <a href="#home" class="site-brand-logo" aria-label="Back to top">
+      <img src="https://i.postimg.cc/44H8bzsn/SLOTHS-DOSSIER-2026-ENG-(1920-x-1080-px).png" alt="SLØTHS">
+    </a>
+    <nav class="site-nav">
+      <a href="#tour">Tour</a>
+      <a href="#music">Music</a>
+      <a href="#merch">Merch</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
   <header class="hero" id="home">
     <video class="video-bg" autoplay loop muted playsinline preload="metadata">
       <source src="https://files.catbox.moe/sim0u5.mp4" type="video/mp4">
@@ -273,14 +340,6 @@
     <div class="hero-logo">
       <img src="https://i.postimg.cc/44H8bzsn/SLOTHS-DOSSIER-2026-ENG-(1920-x-1080-px).png" alt="SLØTHS">
     </div>
-
-    <nav class="bottom-nav">
-      <a href="#tour">Tour</a>
-      <a href="#music">Music</a>
-      <a href="#merch">Merch</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
   <!-- 1. TOUR -->
