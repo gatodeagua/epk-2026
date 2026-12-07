@@ -15,7 +15,7 @@
     
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 68px;
+      scroll-padding-top: 64px;
     }
 
     body, html { 
@@ -26,72 +26,96 @@
       overflow-x: hidden; 
     }
 
-    /* BARRA SUPERIOR FIJA (ESCRITORIO) */
+    @keyframes alarmPulse {
+      0%, 100% {
+        background-color: #b967e6;
+        box-shadow: 0 0 0 0 rgba(166, 89, 207, 0.75), 0 0 14px rgba(166, 89, 207, 0.9);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #5b2b78;
+        box-shadow: 0 0 0 7px rgba(166, 89, 207, 0), 0 0 4px rgba(91, 43, 120, 0.4);
+        transform: scale(0.92);
+      }
+    }
+
+    @keyframes swipeNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    /* BARRA SUPERIOR FIJA */
     .epk-topbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 68px;
+      height: 64px;
       background: rgba(11, 11, 13, 0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(166, 89, 207, 0.25);
       padding: 0 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      gap: 32px;
+      z-index: 500;
     }
-    .epk-brand-logo {
+
+    /* PUNTO TIPO ALARMA MORADO */
+    .alarm-home-link {
       display: flex;
       align-items: center;
-      flex-shrink: 0;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
       text-decoration: none;
+      flex-shrink: 0;
     }
-    .epk-brand-logo img {
-      height: 44px;
-      width: auto;
+    .alarm-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #a659cf;
+      animation: alarmPulse 2.2s infinite ease-in-out;
       display: block;
-      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .epk-brand-logo:hover img {
-      opacity: 0.85;
-      transform: scale(1.03);
-    }
-    .topbar-right {
+
+    /* ENLACES Y REDES EN DESKTOP */
+    .desktop-menu-group {
       display: flex;
       align-items: center;
-      gap: 42px;
+      gap: 44px;
     }
     .epk-nav {
       display: flex;
-      gap: 30px;
       align-items: center;
+      gap: 32px;
     }
     .epk-nav a {
-      color: #ccc;
+      color: #d4d4d4;
       text-decoration: none;
       text-transform: uppercase;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-align: left;
+      letter-spacing: 1.8px;
       transition: color 0.25s ease;
       white-space: nowrap;
     }
-    .epk-nav a:hover { color: #a659cf; }
+    .epk-nav a:hover {
+      color: #a659cf;
+    }
 
     .nav-divider {
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: rgba(255, 255, 255, 0.16);
     }
 
     .nav-socials {
       display: flex;
-      gap: 22px;
       align-items: center;
+      gap: 20px;
     }
     .nav-socials a {
       color: #a659cf;
@@ -103,12 +127,101 @@
       color: #fff;
       transform: translateY(-1px);
     }
+
+    /* BOTÓN HAMBURGUESA (OCULTO EN DESKTOP) */
+    .hamburger-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 4px;
+    }
+    .hamburger-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #a659cf;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* MENÚ DESPLEGABLE MÓVIL */
+    .mobile-drawer {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: rgba(11, 11, 13, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(166, 89, 207, 0.35);
+      padding: 28px 7% 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      z-index: 490;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .mobile-drawer-links a {
+      color: #f2f2f2;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+    .mobile-drawer-links a:hover {
+      color: #a659cf;
+    }
+    .mobile-drawer-socials {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-drawer-socials a {
+      color: #a659cf;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
     
     /* PORTADA ESTÁTICA */
     .hero { 
       min-height: 88vh;
       width: 100%;
-      padding: 88px 6% 45px;
+      padding: 84px 6% 45px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -205,6 +318,8 @@
     .press-controls { display: flex; gap: 8px; }
     .press-nav-btn { width: 42px; height: 42px; background: transparent; border: 1px solid rgba(166, 89, 207, 0.5); color: #a659cf; cursor: pointer; font-size: 1rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
     .press-nav-btn:hover { background: #a659cf; color: #0b0b0d; }
+
+    .press-swipe-hint { display: none; }
 
     .press-slider {
       display: flex;
@@ -307,115 +422,66 @@
 
     .site-footer { text-align: center; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
 
-    /* MÓVIL: COLUMNA LATERAL IZQUIERDA CON AIRE Y ALINEADA A LA IZQUIERDA */
+    /* MÓVIL */
     @media (max-width: 768px) { 
-      html { scroll-padding-top: 0; }
-      body { padding-left: 86px; }
+      .desktop-menu-group { display: none; }
+      .hamburger-btn { display: flex; }
 
-      .epk-topbar {
-        top: 0;
-        left: 0;
-        width: 86px;
-        height: 100svh;
-        padding: 24px 10px 28px 14px;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: flex-start;
-        border-bottom: none;
-        border-right: 1px solid rgba(166, 89, 207, 0.25);
-        gap: 24px;
-        overflow-y: auto;
-        scrollbar-width: none;
-      }
-      .epk-topbar::-webkit-scrollbar { display: none; }
-
-      .epk-brand-logo {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .epk-brand-logo img {
-        height: auto;
-        width: 58px;
-      }
-
-      .topbar-right {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-between;
-        flex-grow: 1;
-        gap: 24px;
-        width: 100%;
-        padding-top: 8px;
-      }
-
-      .epk-nav {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        width: 100%;
-      }
-      .epk-nav a {
-        font-size: 0.68rem;
-        letter-spacing: 1.2px;
-        text-align: left;
-        width: 100%;
-        display: block;
-      }
-
-      .nav-divider {
-        width: 28px;
-        height: 1px;
-        margin: 4px 0;
-      }
-
-      .nav-socials {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px 18px;
-        width: 100%;
-        justify-items: start;
-        padding-bottom: 6px;
-      }
-      .nav-socials a {
-        font-size: 1rem;
-      }
-      
       .hero { 
         min-height: 54svh;
-        padding: 25px 5%;
+        padding: 84px 5% 32px;
         background-position: center 75%;
         background-size: cover;
       }
-      .hero-logo img { max-width: 94%; }
+      .hero-logo img { max-width: 92%; }
 
       section { padding: 65px 6%; }
-      h2 { margin-bottom: 30px; font-size: 2.1rem; }
+      h2 { margin-bottom: 30px; font-size: 2.2rem; }
       .section-subtitle { margin-top: -20px; margin-bottom: 30px; }
       .tour-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
       .tour-extra { display: block; margin-left: 0; margin-top: 2px; font-size: 0.9rem; }
       .tour-btn { width: fit-content; margin-top: 6px; }
-      .about-text { font-size: 0.98rem; }
-      .statement-text { font-size: 1.7rem; margin-top: 20px; }
-      .slide-item { width: 260px; height: 220px; }
+      .about-text { font-size: 1rem; }
+      .statement-text { font-size: 1.8rem; margin-top: 20px; }
+      .slide-item { width: 300px; height: 250px; }
       .slide-caption { font-size: 0.5rem; white-space: normal; padding: 0 10px; }
       .music-grid { grid-template-columns: 1fr; gap: 30px; align-items: start; }
       .spotify iframe { min-height: 400px; }
-      .press-card { flex: 0 0 66vw; }
+
+      .press-header { margin-bottom: 18px; }
+      .press-swipe-hint {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #a659cf;
+        margin-bottom: 12px;
+      }
+      .press-swipe-hint i {
+        animation: swipeNudge 1.6s ease-in-out infinite;
+      }
+      .press-card { flex: 0 0 78vw; }
       .press-controls { display: none; }
-      .contact-link { font-size: 1.65rem; }
+
+      .contact-link { font-size: 1.8rem; }
       .ghost-buttons { margin-top: 40px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN (SUPERIOR EN DESKTOP / COLUMNA IZQUIERDA EN MÓVIL) -->
+  <!-- BARRA SUPERIOR FIJA -->
   <div class="epk-topbar">
-    <a href="#home" class="epk-brand-logo" aria-label="Back to top">
-      <img src="https://i.postimg.cc/44H8bzsn/SLOTHS-DOSSIER-2026-ENG-(1920-x-1080-px).png" alt="SLØTHS">
+    <a href="#home" class="alarm-home-link" aria-label="Back to top">
+      <span class="alarm-dot"></span>
     </a>
 
-    <div class="topbar-right">
+    <!-- MENÚ DESKTOP -->
+    <div class="desktop-menu-group">
       <nav class="epk-nav">
         <a href="#tour">Tour</a>
         <a href="#bio">Bio</a>
@@ -435,6 +501,32 @@
         <a href="https://slths.bandcamp.com/album/terraces" target="_blank" aria-label="Bandcamp"><i class="fa-brands fa-bandcamp"></i></a>
       </nav>
     </div>
+
+    <!-- BOTÓN HAMBURGUESA MÓVIL -->
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE MÓVIL -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-links">
+      <a href="#tour">Tour</a>
+      <a href="#bio">Bio</a>
+      <a href="#music">Music</a>
+      <a href="#press">Press</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="mobile-drawer-socials" aria-label="Social Media">
+      <a href="https://www.instagram.com/slothstheband/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@slothstheband/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61593049835165" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/@slothstheband" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://open.spotify.com/artist/1CX9FXFQ7zV9XmqOuF14kw" target="_blank" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+      <a href="https://slths.bandcamp.com/album/terraces" target="_blank" aria-label="Bandcamp"><i class="fa-brands fa-bandcamp"></i></a>
+    </nav>
   </div>
 
   <!-- PORTADA ESTÁTICA -->
@@ -505,6 +597,11 @@
       </div>
     </div>
 
+    <div class="press-swipe-hint">
+      <span>Swipe</span>
+      <i class="fa-solid fa-arrow-right-long"></i>
+    </div>
+
     <div class="press-slider" id="press-slider"></div>
   </section>
 
@@ -527,6 +624,31 @@
   </footer>
 
   <script>
+    // ==========================================
+    // 1. MENÚ HAMBURGUESA MÓVIL
+    // ==========================================
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+
+    function closeMobileMenu() {
+      hamburgerBtn.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+      mobileDrawer.classList.remove("open");
+    }
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      hamburgerBtn.classList.toggle("open", isOpen);
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    // ==========================================
+    // 2. FECHAS DE BOLOS
+    // ==========================================
     const tourDates = [
       { date: "10 DEC", venue: "PARAL·LEL 62 Club", extra: "+ The Vil Veins", city: "BCN", ticketUrl: "https://paral-lel62.cat/en/programacio/bandicoot-records-presenta-the-vil-veins-sloths-eng/" },
       { date: "27 DEC", venue: "Sala Laut", extra: "Rocksound & Friends", city: "BCN", ticketUrl: "https://mutick.com/e/rocksound-friends" },
@@ -537,6 +659,9 @@
       { date: "28 MAY", venue: "Sala Almo2bar", extra: "", city: "BCN", ticketUrl: "" }
     ];
 
+    // ==========================================
+    // 3. RECORTES DE PRENSA
+    // ==========================================
     const pressItems = [
       {
         outlet: "Ruta 66",
@@ -576,6 +701,7 @@
       }
     ];
 
+    // --- RENDER TOUR ---
     const tourList = document.getElementById("tour-list");
     tourDates.forEach(gig => {
       const row = document.createElement("div");
@@ -596,6 +722,7 @@
       tourList.appendChild(row);
     });
 
+    // --- RENDER PRESS ---
     const pressSlider = document.getElementById("press-slider");
     pressItems.forEach((item, idx) => {
       const card = document.createElement("a");
