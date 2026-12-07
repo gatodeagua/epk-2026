@@ -756,4 +756,244 @@
       const card = document.createElement("div");
       card.className = "merch-card";
 
-      const badgeHtml = item.preOrder ? `<span class="preorder-badge">PRE-
+      const badgeHtml = item.preOrder ? `<span class="preorder-badge">PRE-ORDER OPEN</span>` : "";
+      const imgHtml = item.img
+        ? `<img src="${item.img}" alt="${item.name}" loading="lazy">`
+        : `<div class="merch-placeholder">[ ${item.name} — Photo Soon ]</div>`;
+
+      const sizesHtml = item.sizes.length > 0
+        ? `<div class="size-selector">
+            ${item.sizes.map(sz => `<button type="button" class="size-btn ${selectedSizes[item.id] === sz ? 'selected' : ''}" data-item="${item.id}" data-size="${sz}">${sz}</button>`).join("")}
+           </div>`
+        : "";
+
+      const btnLabel = item.preOrder ? "+ Pre-order" : "+ Add to Order";
+      const actionBtn = item.available
+        ? `<button type="button" class="add-cart-btn" data-add-item="${item.id}">${btnLabel}</button>`
+        : `<button type="button" class="add-cart-btn sold-out" disabled>Temporarily Unavailable</button>`;
+
+      card.innerHTML = `
+        <div class="merch-img-box">${badgeHtml}${imgHtml}</div>
+        <div class="merch-body">
+          <div>
+            <div class="merch-title-row">
+              <div class="merch-title">${item.name}</div>
+              <div class="merch-price">${item.price} €</div>
+            </div>
+            <div class="merch-meta">${item.type}</div>
+          </div>
+          ${sizesHtml}
+          ${actionBtn}
+        </div>
+      `;
+      merchSlider.appendChild(card);
+    });
+
+    // --- ESTADO Y LÓGICA DEL CARRITO ---
+    let cart = [];
+
+    const floatingCartBtn = document.getElementById("floating-cart");
+    const floatingCartText = document.getElementById("floating-cart-text");
+    const headerCartBtn = document.getElementById("header-cart-btn");
+    const cartItemsList = document.getElementById("cart-items-list");
+    const cartTotalAmount = document.getElementById("cart-total-amount");
+    const checkoutArea = document.getElementById("order-checkout-area");
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, entry) => sum + entry.qty, 0);
+      const totalEur = cart.reduce((sum, entry) => sum + (entry.price * entry.qty), 0);
+
+      floatingCartText.textContent = `Order (${totalQty}) — ${totalEur} €`;
+      headerCartBtn.textContent = `Your Order (${totalQty})`;
+
+      if (totalQty > 0) {
+        floatingCartBtn.classList.add("visible");
+      } else {
+        floatingCartBtn.classList.remove("visible");
+      }
+    }
+
+    function addToCart(itemId, btnElement) {
+      const item = merchItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      const size = item.sizes.length > 0 ? selectedSizes[itemId] : "";
+      const key = `${item.id}__${size}`;
+
+      const existing = cart.find(entry => entry.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: item.id,
+          name: item.name,
+          size,
+          price: item.price,
+          preOrder: item.preOrder,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+
+      if (btnElement) {
+        const originalText = item.preOrder ? "+ Pre-order" : "+ Add to Order";
+        btnElement.textContent = "Added ✓";
+        btnElement.classList.add("added");
+        setTimeout(() => {
+          btnElement.textContent = originalText;
+          btnElement.classList.remove("added");
+        }, 900);
+      }
+    }
+
+    merchSlider.addEventListener("click", (e) => {
+      if (e.target.classList.contains("size-btn")) {
+        const itemId = e.target.dataset.item;
+        const size = e.target.dataset.size;
+        selectedSizes[itemId] = size;
+        e.target.parentElement.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
+        e.target.classList.add("selected");
+      }
+
+      if (e.target.dataset.addItem) {
+        addToCart(e.target.dataset.addItem, e.target);
+      }
+    });
+
+    document.getElementById("merch-prev").addEventListener("click", () => merchSlider.scrollBy({ left: -345, behavior: "smooth" }));
+    document.getElementById("merch-next").addEventListener("click", () => merchSlider.scrollBy({ left: 345, behavior: "smooth" }));
+
+    // --- RENDER Y CONTROLES DEL MODAL ---
+    const modal = document.getElementById("order-modal");
+    const form = document.getElementById("preorder-form");
+    const feedback = document.getElementById("modal-feedback");
+    const submitBtn = document.getElementById("submit-order-btn");
+
+    function renderModalCart() {
+      cartItemsList.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = `<div class="cart-empty-msg">Your order is currently empty. Add items from the Merch section.</div>`;
+        checkoutArea.style.display = "none";
+        return;
+      }
+
+      checkoutArea.style.display = "block";
+      let totalEur = 0;
+
+      cart.forEach((entry, index) => {
+        const lineTotal = entry.price * entry.qty;
+        totalEur += lineTotal;
+        const preTag = entry.preOrder ? " · Pre-order" : "";
+
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+        row.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-name">${entry.name} ${entry.size ? `(${entry.size})` : ""}</div>
+            <div class="cart-item-sub">${entry.price} € each · Subtotal: ${lineTotal} €${preTag}</div>
+          </div>
+          <div class="cart-item-controls">
+            <button type="button" class="qty-btn" data-action="dec" data-idx="${index}">-</button>
+            <span class="qty-val">${entry.qty}</span>
+            <button type="button" class="qty-btn" data-action="inc" data-idx="${index}">+</button>
+            <button type="button" class="remove-item-btn" data-action="del" data-idx="${index}" aria-label="Remove">&times;</button>
+          </div>
+        `;
+        cartItemsList.appendChild(row);
+      });
+
+      cartTotalAmount.textContent = `${totalEur} €`;
+    }
+
+    cartItemsList.addEventListener("click", (e) => {
+      const action = e.target.dataset.action;
+      if (!action) return;
+      const idx = parseInt(e.target.dataset.idx, 10);
+
+      if (action === "inc") {
+        cart[idx].qty += 1;
+      } else if (action === "dec") {
+        cart[idx].qty -= 1;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      } else if (action === "del") {
+        cart.splice(idx, 1);
+      }
+
+      updateCartUI();
+      renderModalCart();
+    });
+
+    function openOrderModal() {
+      feedback.classList.remove("visible");
+      renderModalCart();
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Confirm Order";
+      modal.classList.add("open");
+    }
+
+    function closeOrderModal() {
+      modal.classList.remove("open");
+    }
+
+    floatingCartBtn.addEventListener("click", openOrderModal);
+    headerCartBtn.addEventListener("click", openOrderModal);
+    document.getElementById("modal-close").addEventListener("click", closeOrderModal);
+    document.getElementById("close-after-success").addEventListener("click", closeOrderModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeOrderModal(); });
+
+    // --- ENVÍO A FORMSPREE ---
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const totalEur = cart.reduce((sum, entry) => sum + (entry.price * entry.qty), 0);
+      const summaryLines = cart.map(entry =>
+        `- ${entry.qty}x ${entry.name}${entry.size ? ` (Talla ${entry.size})` : ""}${entry.preOrder ? " [PRE-ORDER]" : ""} = ${entry.price * entry.qty} €`
+      );
+
+      document.getElementById("input-order-details").value = summaryLines.join("\n");
+      document.getElementById("input-order-total").value = `${totalEur} € (+ envío si aplica)`;
+
+      const rawPhone = document.getElementById("buyer-phone").value.replace(/[^\d]/g, "");
+      const compactSummary = cart.map(entry =>
+        `${entry.qty}x ${entry.name}${entry.size ? ` (${entry.size})` : ""}`
+      ).join(", ");
+
+      const waText = `Hey! Muchas gracias por tu pedido (${compactSummary} — Total: ${totalEur} €), los Sløths te agradecemos mucho tu apoyo al rock independiente. En breve nos pondremos en contacto contigo para los detalles. Un abrazo leeeeento 🦥`;
+
+      document.getElementById("input-wa-reply").value = rawPhone
+        ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(waText)}`
+        : "No dejó WhatsApp";
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (res.ok) {
+          cart = [];
+          updateCartUI();
+          cartItemsList.innerHTML = "";
+          checkoutArea.style.display = "none";
+          feedback.classList.add("visible");
+          form.reset();
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Error — Try Again";
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Error — Try Again";
+      }
+    });
+  </script>
+
+</body>
+</html>
