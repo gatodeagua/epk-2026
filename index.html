@@ -15,7 +15,7 @@
     
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 68px;
+      scroll-padding-top: 64px;
     }
 
     body, html { 
@@ -31,77 +31,96 @@
       50% { transform: translateY(-10px); }
     }
 
+    @keyframes alarmPulse {
+      0%, 100% {
+        background-color: #b967e6;
+        box-shadow: 0 0 0 0 rgba(166, 89, 207, 0.75), 0 0 14px rgba(166, 89, 207, 0.9);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #5b2b78;
+        box-shadow: 0 0 0 7px rgba(166, 89, 207, 0), 0 0 4px rgba(91, 43, 120, 0.4);
+        transform: scale(0.92);
+      }
+    }
+
     @keyframes swipeNudge {
       0%, 100% { transform: translateX(0); }
       50% { transform: translateX(6px); }
     }
 
-    /* BARRA SUPERIOR FIJA (ESCRITORIO) */
+    /* BARRA SUPERIOR FIJA */
     .site-topbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 68px;
+      height: 64px;
       background: rgba(13, 13, 13, 0.94);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(166, 89, 207, 0.25);
       padding: 0 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 100;
-      gap: 32px;
+      z-index: 500;
     }
-    .site-brand-logo {
+
+    /* PUNTO TIPO ALARMA MORADO */
+    .alarm-home-link {
       display: flex;
       align-items: center;
-      flex-shrink: 0;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
       text-decoration: none;
+      flex-shrink: 0;
     }
-    .site-brand-logo img {
-      height: 44px;
-      width: auto;
+    .alarm-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #a659cf;
+      animation: alarmPulse 2.2s infinite ease-in-out;
       display: block;
-      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    .site-brand-logo:hover img {
-      opacity: 0.85;
-      transform: scale(1.03);
-    }
-    .topbar-right {
+
+    /* ENLACES Y REDES EN DESKTOP */
+    .desktop-menu-group {
       display: flex;
       align-items: center;
-      gap: 42px;
+      gap: 44px;
     }
     .site-nav {
       display: flex;
-      gap: 30px;
       align-items: center;
+      gap: 32px;
     }
     .site-nav a {
-      color: #ccc;
+      color: #d4d4d4;
       text-decoration: none;
       text-transform: uppercase;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      text-align: left;
+      letter-spacing: 1.8px;
       transition: color 0.25s ease;
       white-space: nowrap;
     }
-    .site-nav a:hover { color: #a659cf; }
+    .site-nav a:hover {
+      color: #a659cf;
+    }
 
     .nav-divider {
       width: 1px;
-      height: 20px;
+      height: 18px;
       background: rgba(255, 255, 255, 0.16);
     }
 
     .nav-socials {
       display: flex;
-      gap: 22px;
       align-items: center;
+      gap: 20px;
     }
     .nav-socials a {
       color: #a659cf;
@@ -113,24 +132,145 @@
       color: #fff;
       transform: translateY(-1px);
     }
-    
-    /* HERO LIMPIO */
+
+    /* BOTÓN HAMBURGUESA (OCULTO EN DESKTOP) */
+    .hamburger-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 4px;
+    }
+    .hamburger-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: #a659cf;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* MENÚ DESPLEGABLE MÓVIL */
+    .mobile-drawer {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: rgba(13, 13, 13, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(166, 89, 207, 0.35);
+      padding: 28px 7% 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      z-index: 490;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .mobile-drawer-links a {
+      color: #f2f2f2;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+    .mobile-drawer-links a:hover {
+      color: #a659cf;
+    }
+    .mobile-drawer-socials {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-drawer-socials a {
+      color: #a659cf;
+      font-size: 1.25rem;
+      text-decoration: none;
+    }
+
+    /* HERO */
     .hero { 
-      height: 100vh; width: 100%; padding-top: 68px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; 
+      height: 100vh; 
+      width: 100%; 
+      padding-top: 64px; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center; 
+      position: relative; 
+      overflow: hidden; 
       background-color: rgba(13, 13, 13, 0.8);
     }
-    .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; opacity: 0.35; pointer-events: none; }
+    .video-bg { 
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+      object-fit: cover; object-position: center; z-index: 0; opacity: 0.35; pointer-events: none; 
+    }
     
-    .hero-logo { z-index: 1; display: flex; justify-content: center; align-items: center; pointer-events: none; padding: 0 5%; width: 100%; }
-    .hero-logo img { width: 100%; max-width: 950px; animation: float 6s ease-in-out infinite; filter: drop-shadow(0px 8px 25px rgba(0, 0, 0, 0.9)); }
+    .hero-logo { 
+      z-index: 1; display: flex; justify-content: center; align-items: center; 
+      pointer-events: none; padding: 0 5%; width: 100%; 
+    }
+    .hero-logo img { 
+      width: 100%; max-width: 920px; 
+      animation: float 6s ease-in-out infinite; 
+      filter: drop-shadow(0px 8px 25px rgba(0, 0, 0, 0.95)); 
+    }
 
     /* SECCIONES */
-    section { min-height: 100vh; padding: 100px 10%; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    section { 
+      min-height: 100vh; 
+      padding: 100px 10%; 
+      display: flex; 
+      flex-direction: column; 
+      justify-content: center; 
+      border-top: 1px solid rgba(255, 255, 255, 0.06); 
+    }
     #contact { justify-content: flex-start; min-height: 70vh; }
-    h2 { font-size: 3rem; text-transform: uppercase; letter-spacing: -1px; margin-bottom: 50px; font-weight: 900; color: #a659cf; text-shadow: 0px 2px 10px rgba(0,0,0,0.5); }
-    .section-subtitle { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; color: #888; margin-top: -35px; margin-bottom: 45px; font-weight: 700; }
+    h2 { 
+      font-size: 3rem; text-transform: uppercase; letter-spacing: -1px; 
+      margin-bottom: 50px; font-weight: 900; color: #a659cf; 
+      text-shadow: 0px 2px 10px rgba(0,0,0,0.5); 
+    }
+    .section-subtitle { 
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; 
+      color: #888; margin-top: -35px; margin-bottom: 45px; font-weight: 700; 
+    }
 
-    /* TOUR */
+    /* 1. TOUR */
     .tour-list { display: flex; flex-direction: column; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.1); }
     .tour-row { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 20px; padding: 24px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); transition: background 0.3s ease; }
     .tour-row:hover { background: rgba(166, 89, 207, 0.06); }
@@ -143,7 +283,7 @@
     .tour-btn:hover { background: #a659cf; color: #0d0d0d; }
     .tour-btn.tba { border-color: rgba(255,255,255,0.15); color: #555; pointer-events: none; }
 
-    /* MUSIC */
+    /* 2. MUSIC */
     .music-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
     .spotify { display: flex; flex-direction: column; height: 100%; box-shadow: 0px 5px 20px rgba(0,0,0,0.7); border-radius: 12px; }
     .spotify iframe { flex-grow: 1; height: 100%; min-height: 540px; border-radius: 12px; }
@@ -151,7 +291,7 @@
     .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 8px; overflow: hidden; box-shadow: 0px 5px 20px rgba(0,0,0,0.7); }
     .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
-    /* MERCH SLIDER */
+    /* 3. MERCH SLIDER */
     .merch-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; gap: 15px; flex-wrap: wrap; }
     .merch-header h2 { margin-bottom: 0; }
     .merch-actions { display: flex; align-items: center; gap: 12px; }
@@ -161,36 +301,22 @@
     .header-cart-btn { height: 42px; padding: 0 18px; background: transparent; border: 1px solid #a659cf; color: #a659cf; font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: all 0.3s ease; }
     .header-cart-btn:hover { background: #a659cf; color: #0d0d0d; }
 
-    /* INDICADOR SWIPE (OCULTO EN DESKTOP) */
-    .merch-swipe-hint {
-      display: none;
-    }
+    .merch-swipe-hint { display: none; }
 
     .merch-slider { display: flex; gap: 25px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 20px; scroll-behavior: smooth; }
     .merch-slider::-webkit-scrollbar { display: none; }
 
     .merch-card { flex: 0 0 320px; scroll-snap-align: start; background: #141414; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.3s ease; }
-    .merch-card:hover { border-color: rgba(166, 89, 207, 0.5); }
+    .merch-card:hover { border-color: rgba(166, 89, 207, 0.55); }
     .merch-img-box { width: 100%; aspect-ratio: 1 / 1; background: #1a1a1a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .merch-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
     .merch-card:hover .merch-img-box img { transform: scale(1.04); }
     .merch-placeholder { font-size: 0.75rem; color: #555; text-transform: uppercase; letter-spacing: 2px; text-align: center; padding: 20px; }
 
     .preorder-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: #a659cf;
-      color: #0d0d0d;
-      font-size: 0.65rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      padding: 5px 10px;
-      border-radius: 2px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
-      z-index: 2;
-      pointer-events: none;
+      position: absolute; top: 12px; left: 12px; background: #a659cf; color: #0d0d0d;
+      font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px;
+      padding: 5px 10px; border-radius: 2px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75); z-index: 2; pointer-events: none;
     }
     
     .merch-body { padding: 22px; display: flex; flex-direction: column; gap: 16px; flex-grow: 1; justify-content: space-between; }
@@ -209,19 +335,12 @@
     .add-cart-btn.added { background: #f2f2f2; border-color: #f2f2f2; color: #0d0d0d; }
     .add-cart-btn.sold-out { background: transparent; border-color: #333; color: #555; cursor: not-allowed; }
 
-    /* TEXTO DE MERCH JUSTIFICADO */
     .merch-disclaimer {
-      margin-top: 28px;
-      font-size: 0.82rem;
-      color: #888;
-      line-height: 1.65;
-      width: 100%;
-      text-align: justify;
-      border-left: 2px solid #a659cf;
-      padding-left: 16px;
+      margin-top: 28px; font-size: 0.82rem; color: #888; line-height: 1.65;
+      width: 100%; text-align: justify; border-left: 2px solid #a659cf; padding-left: 16px;
     }
 
-    /* ABOUT */
+    /* 4. ABOUT */
     .about-text { font-size: 1.1rem; line-height: 1.6; width: 100%; text-align: justify; margin-bottom: 50px; color: #f2f2f2; font-weight: 400; }
     .about-text p { margin-bottom: 24px; }
     .statement-text { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; font-style: italic; color: #a659cf; line-height: 1.2; margin-top: 40px; text-align: left; }
@@ -229,60 +348,35 @@
     .slider-container { width: 100%; overflow: hidden; padding-bottom: 20px; }
     .slider-track { display: flex; gap: 20px; width: max-content; animation: scroll 20s linear infinite; }
     .slider-track:hover { animation-play-state: paused; }
-    .slide-item { position: relative; width: 450px; height: 350px; flex-shrink: 0; cursor: pointer; border-radius: 2px; box-shadow: 0px 5px 15px rgba(0,0,0,0.6); }
-    .slide-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; filter: grayscale(0%); transition: filter 0.4s ease; }
+    .slide-item { position: relative; width: 450px; height: 350px; flex-shrink: 0; border-radius: 2px; box-shadow: 0px 5px 15px rgba(0,0,0,0.6); }
+    .slide-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; transition: filter 0.4s ease; }
     .slide-caption { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font-size: 0.6rem; font-weight: 700; text-align: center; opacity: 0; transition: opacity 0.4s ease; text-transform: uppercase; letter-spacing: 1px; width: 100%; pointer-events: none; text-shadow: 0 2px 6px rgba(0,0,0,0.9); white-space: nowrap; }
     .slide-item:hover img { filter: grayscale(100%); }
     .slide-item:hover .slide-caption { opacity: 1; }
     @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-50% - 10px)); } }
 
-    /* CONTACT */
+    /* 5. CONTACT */
     .contact-wrapper { display: flex; flex-direction: column; gap: 24px; }
     .contact-link { font-size: 2.5rem; font-weight: 700; color: #fff; text-decoration: none; width: fit-content; transition: color 0.3s; letter-spacing: -1px; word-break: break-all; text-shadow: 0px 2px 10px rgba(0,0,0,0.5); }
     .contact-link:hover { color: #a659cf; }
     
-    .ghost-btn { padding: 14px 28px; border: 1px solid #a659cf; color: #a659cf; text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; transition: all 0.3s ease; box-shadow: 0px 4px 10px rgba(0,0,0,0.4); background: transparent; }
-    .ghost-btn:hover { background: #a659cf; color: #0d0d0d; box-shadow: 0px 4px 15px rgba(166, 89, 207, 0.4); }
+    .ghost-btn { padding: 14px 28px; border: 1px solid #a659cf; color: #a659cf; text-decoration: none; text-transform: uppercase; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; transition: all 0.3s ease; background: transparent; cursor: pointer; }
+    .ghost-btn:hover { background: #a659cf; color: #0d0d0d; }
 
-    .site-footer { text-align: center; padding: 20px; border-top: 1px solid rgba(26, 26, 26, 0.5); font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+    .site-footer { text-align: center; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.65rem; color: #555; text-transform: uppercase; letter-spacing: 1px; }
 
-    /* PÍLDORA FLOTANTE DEL CARRITO */
+    /* CARRITO FLOTANTE Y MODAL */
     .floating-cart {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #a659cf;
-      color: #0d0d0d;
-      border: 2px solid #0d0d0d;
-      padding: 15px 24px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 900;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border-radius: 50px;
-      cursor: pointer;
+      position: fixed; bottom: 24px; right: 24px; background: #a659cf; color: #0d0d0d; border: 2px solid #0d0d0d;
+      padding: 15px 24px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 1.5px; border-radius: 50px; cursor: pointer;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(166, 89, 207, 0.45);
-      z-index: 900;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transform: translateY(120px);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 450; display: flex; align-items: center; gap: 10px;
+      transform: translateY(120px); opacity: 0; pointer-events: none; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .floating-cart.visible {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .floating-cart:hover {
-      background: #fff;
-      transform: translateY(-3px);
-    }
+    .floating-cart.visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .floating-cart:hover { background: #fff; transform: translateY(-3px); }
 
-    /* MODAL DE PEDIDO */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 20px; }
     .modal-overlay.open { opacity: 1; pointer-events: auto; }
     .modal-box { background: #141414; border: 1px solid #a659cf; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 32px; position: relative; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.95); }
@@ -320,91 +414,22 @@
     .modal-feedback.visible { display: block; }
     .modal-feedback p { margin-bottom: 20px; }
 
-    /* MÓVIL: COLUMNA LATERAL IZQUIERDA CON AIRE Y ALINEADA A LA IZQUIERDA */
+    /* MÓVIL */
     @media (max-width: 768px) { 
-      html { scroll-padding-top: 0; }
-      body { padding-left: 86px; }
+      .desktop-menu-group { display: none; }
+      .hamburger-btn { display: flex; }
 
-      .site-topbar {
-        top: 0;
-        left: 0;
-        width: 86px;
-        height: 100svh;
-        padding: 24px 10px 28px 14px;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: flex-start;
-        border-bottom: none;
-        border-right: 1px solid rgba(166, 89, 207, 0.25);
-        gap: 24px;
-        overflow-y: auto;
-        scrollbar-width: none;
-      }
-      .site-topbar::-webkit-scrollbar { display: none; }
-
-      .site-brand-logo {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .site-brand-logo img {
-        height: auto;
-        width: 58px;
-      }
-
-      .topbar-right {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: space-between;
-        flex-grow: 1;
-        gap: 24px;
-        width: 100%;
-        padding-top: 8px;
-      }
-
-      .site-nav {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        width: 100%;
-      }
-      .site-nav a {
-        font-size: 0.68rem;
-        letter-spacing: 1.2px;
-        text-align: left;
-        width: 100%;
-        display: block;
-      }
-
-      .nav-divider {
-        width: 28px;
-        height: 1px;
-        margin: 4px 0;
-      }
-
-      .nav-socials {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px 18px;
-        width: 100%;
-        justify-items: start;
-        padding-bottom: 6px;
-      }
-      .nav-socials a {
-        font-size: 1rem;
-      }
-
-      section { padding: 60px 6%; min-height: auto; }
-      h2 { margin-bottom: 30px; font-size: 2.1rem; }
+      section { padding: 65px 6%; min-height: auto; }
+      h2 { margin-bottom: 30px; font-size: 2.2rem; }
       .section-subtitle { margin-top: -20px; margin-bottom: 30px; }
-      .hero { height: 100svh; padding-top: 0; } 
-      .hero-logo img { width: 95%; max-width: 100%; }
+      .hero { height: 100svh; } 
+      .hero-logo img { width: 92%; max-width: 100%; }
       .tour-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
       .tour-extra { display: block; margin-left: 0; margin-top: 2px; font-size: 0.9rem; }
       .tour-btn { width: fit-content; margin-top: 6px; }
       .music-grid { grid-template-columns: 1fr; gap: 30px; align-items: start; }
       .spotify iframe { min-height: 400px; }
 
-      /* INDICADOR DE SWIPE VISIBLE SOLO EN MÓVIL */
       .merch-header { margin-bottom: 18px; }
       .merch-swipe-hint {
         display: flex;
@@ -421,28 +446,29 @@
       .merch-swipe-hint i {
         animation: swipeNudge 1.6s ease-in-out infinite;
       }
-
-      .merch-card { flex: 0 0 66vw; }
+      .merch-card { flex: 0 0 78vw; }
       .merch-controls { display: none; }
-      .about-text { font-size: 0.98rem; }
-      .statement-text { font-size: 1.7rem; margin-top: 20px; }
-      .slide-item { width: 260px; height: 220px; }
+
+      .about-text { font-size: 1rem; }
+      .statement-text { font-size: 1.8rem; margin-top: 20px; }
+      .slide-item { width: 300px; height: 250px; }
       .slide-caption { font-size: 0.5rem; white-space: normal; padding: 0 10px; }
-      .contact-link { font-size: 1.65rem; }
-      .modal-box { padding: 22px; }
-      .floating-cart { bottom: 16px; left: 100px; right: 14px; justify-content: center; font-size: 0.78rem; padding: 13px 16px; }
+      .contact-link { font-size: 1.8rem; }
+      .modal-box { padding: 24px; }
+      .floating-cart { bottom: 16px; left: 16px; right: 16px; justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA DE NAVEGACIÓN (SUPERIOR EN DESKTOP / COLUMNA IZQUIERDA EN MÓVIL) -->
+  <!-- BARRA SUPERIOR FIJA -->
   <div class="site-topbar">
-    <a href="#home" class="site-brand-logo" aria-label="Back to top">
-      <img src="https://i.postimg.cc/44H8bzsn/SLOTHS-DOSSIER-2026-ENG-(1920-x-1080-px).png" alt="SLØTHS">
+    <a href="#home" class="alarm-home-link" aria-label="Back to top">
+      <span class="alarm-dot"></span>
     </a>
 
-    <div class="topbar-right">
+    <!-- MENÚ DESKTOP -->
+    <div class="desktop-menu-group">
       <nav class="site-nav">
         <a href="#tour">Tour</a>
         <a href="#music">Music</a>
@@ -462,8 +488,35 @@
         <a href="https://slths.bandcamp.com/album/terraces" target="_blank" aria-label="Bandcamp"><i class="fa-brands fa-bandcamp"></i></a>
       </nav>
     </div>
+
+    <!-- BOTÓN HAMBURGUESA MÓVIL -->
+    <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 
+  <!-- MENÚ DESPLEGABLE MÓVIL -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-links">
+      <a href="#tour">Tour</a>
+      <a href="#music">Music</a>
+      <a href="#merch">Merch</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <nav class="mobile-drawer-socials" aria-label="Social Media">
+      <a href="https://www.instagram.com/slothstheband/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@slothstheband/" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=61593049835165" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://www.youtube.com/@slothstheband" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <a href="https://open.spotify.com/artist/1CX9FXFQ7zV9XmqOuF14kw" target="_blank" aria-label="Spotify"><i class="fa-brands fa-spotify"></i></a>
+      <a href="https://slths.bandcamp.com/album/terraces" target="_blank" aria-label="Bandcamp"><i class="fa-brands fa-bandcamp"></i></a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
   <header class="hero" id="home">
     <video class="video-bg" autoplay loop muted playsinline preload="metadata">
       <source src="https://files.catbox.moe/sim0u5.mp4" type="video/mp4">
@@ -610,14 +663,42 @@
 
       <div class="modal-feedback" id="modal-feedback">
         <p>Hey! Muchas gracias por tu reserva, los Sløths te agradecemos mucho tu apoyo al rock independiente. En breve nos pondremos en contacto contigo para los detalles. Un abrazo leeeeento 🦥</p>
-        <button class="ghost-btn" id="close-after-success" style="width: 100%; cursor: pointer;">Close</button>
+        <button class="ghost-btn" id="close-after-success" style="width: 100%;">Close</button>
       </div>
     </div>
   </div>
 
   <script>
+    // ==========================================
+    // 1. MENÚ HAMBURGUESA MÓVIL
+    // ==========================================
+    const hamburgerBtn = document.getElementById("hamburger-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+
+    function closeMobileMenu() {
+      hamburgerBtn.classList.remove("open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
+      mobileDrawer.classList.remove("open");
+    }
+
+    hamburgerBtn.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      hamburgerBtn.classList.toggle("open", isOpen);
+      hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    // ==========================================
+    // 2. CONFIGURACIÓN FORMSPREE
+    // ==========================================
     const FORMSPREE_ENDPOINT = "https://formspree.io/f/meakjdpy";
 
+    // ==========================================
+    // 3. FECHAS DE BOLOS
+    // ==========================================
     const tourDates = [
       { date: "10 DEC", venue: "PARAL·LEL 62 Club", extra: "+ The Vil Veins", city: "BCN", ticketUrl: "https://paral-lel62.cat/en/programacio/bandicoot-records-presenta-the-vil-veins-sloths-eng/" },
       { date: "27 DEC", venue: "Sala Laut", extra: "Rocksound & Friends", city: "BCN", ticketUrl: "https://mutick.com/e/rocksound-friends" },
@@ -628,6 +709,9 @@
       { date: "28 MAY", venue: "Sala Almo2bar", extra: "", city: "BCN", ticketUrl: "" }
     ];
 
+    // ==========================================
+    // 4. CATÁLOGO DE MERCH
+    // ==========================================
     const merchItems = [
       { id: "terraces-vinyl", name: "Terraces Vinyl", type: "LP 12\"", price: 25, sizes: [], img: "https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png", preOrder: false, available: true },
       { id: "for-your-tshirt", name: "For Your T-Shirt", type: "T-Shirt", price: 20, sizes: ["S", "M", "L", "XL"], img: "https://i.postimg.cc/vZQwJpc1/Referencia-camiseta.png", preOrder: false, available: true },
@@ -641,6 +725,7 @@
       { id: "sloths-purple-bag", name: "Sløths Purple Bag", type: "Totebag", price: 10, sizes: [], img: "https://i.postimg.cc/7ZmjJkZ3/TOTEBAG-PURPLE-SLOTHS.png", preOrder: true, available: true }
     ];
 
+    // --- RENDER TOUR ---
     const tourList = document.getElementById("tour-list");
     tourDates.forEach(gig => {
       const row = document.createElement("div");
@@ -661,6 +746,7 @@
       tourList.appendChild(row);
     });
 
+    // --- RENDER MERCH ---
     const merchSlider = document.getElementById("merch-slider");
     const selectedSizes = {};
 
@@ -670,241 +756,4 @@
       const card = document.createElement("div");
       card.className = "merch-card";
 
-      const badgeHtml = item.preOrder ? `<span class="preorder-badge">PRE-ORDER OPEN</span>` : "";
-      const imgHtml = item.img
-        ? `<img src="${item.img}" alt="${item.name}" loading="lazy">`
-        : `<div class="merch-placeholder">[ ${item.name} — Photo Soon ]</div>`;
-
-      const sizesHtml = item.sizes.length > 0
-        ? `<div class="size-selector">
-            ${item.sizes.map(sz => `<button type="button" class="size-btn ${selectedSizes[item.id] === sz ? 'selected' : ''}" data-item="${item.id}" data-size="${sz}">${sz}</button>`).join("")}
-           </div>`
-        : "";
-
-      const btnLabel = item.preOrder ? "+ Pre-order" : "+ Add to Order";
-      const actionBtn = item.available
-        ? `<button type="button" class="add-cart-btn" data-add-item="${item.id}">${btnLabel}</button>`
-        : `<button type="button" class="add-cart-btn sold-out" disabled>Temporarily Unavailable</button>`;
-
-      card.innerHTML = `
-        <div class="merch-img-box">${badgeHtml}${imgHtml}</div>
-        <div class="merch-body">
-          <div>
-            <div class="merch-title-row">
-              <div class="merch-title">${item.name}</div>
-              <div class="merch-price">${item.price} €</div>
-            </div>
-            <div class="merch-meta">${item.type}</div>
-          </div>
-          ${sizesHtml}
-          ${actionBtn}
-        </div>
-      `;
-      merchSlider.appendChild(card);
-    });
-
-    let cart = [];
-
-    const floatingCartBtn = document.getElementById("floating-cart");
-    const floatingCartText = document.getElementById("floating-cart-text");
-    const headerCartBtn = document.getElementById("header-cart-btn");
-    const cartItemsList = document.getElementById("cart-items-list");
-    const cartTotalAmount = document.getElementById("cart-total-amount");
-    const checkoutArea = document.getElementById("order-checkout-area");
-
-    function updateCartUI() {
-      const totalQty = cart.reduce((sum, entry) => sum + entry.qty, 0);
-      const totalEur = cart.reduce((sum, entry) => sum + (entry.price * entry.qty), 0);
-
-      floatingCartText.textContent = `Order (${totalQty}) — ${totalEur} €`;
-      headerCartBtn.textContent = `Your Order (${totalQty})`;
-
-      if (totalQty > 0) {
-        floatingCartBtn.classList.add("visible");
-      } else {
-        floatingCartBtn.classList.remove("visible");
-      }
-    }
-
-    function addToCart(itemId, btnElement) {
-      const item = merchItems.find(i => i.id === itemId);
-      if (!item) return;
-
-      const size = item.sizes.length > 0 ? selectedSizes[itemId] : "";
-      const key = `${item.id}__${size}`;
-
-      const existing = cart.find(entry => entry.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          key,
-          id: item.id,
-          name: item.name,
-          size,
-          price: item.price,
-          preOrder: item.preOrder,
-          qty: 1
-        });
-      }
-
-      updateCartUI();
-
-      if (btnElement) {
-        const originalText = item.preOrder ? "+ Pre-order" : "+ Add to Order";
-        btnElement.textContent = "Added ✓";
-        btnElement.classList.add("added");
-        setTimeout(() => {
-          btnElement.textContent = originalText;
-          btnElement.classList.remove("added");
-        }, 900);
-      }
-    }
-
-    merchSlider.addEventListener("click", (e) => {
-      if (e.target.classList.contains("size-btn")) {
-        const itemId = e.target.dataset.item;
-        const size = e.target.dataset.size;
-        selectedSizes[itemId] = size;
-        e.target.parentElement.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
-        e.target.classList.add("selected");
-      }
-
-      if (e.target.dataset.addItem) {
-        addToCart(e.target.dataset.addItem, e.target);
-      }
-    });
-
-    document.getElementById("merch-prev").addEventListener("click", () => merchSlider.scrollBy({ left: -345, behavior: "smooth" }));
-    document.getElementById("merch-next").addEventListener("click", () => merchSlider.scrollBy({ left: 345, behavior: "smooth" }));
-
-    const modal = document.getElementById("order-modal");
-    const form = document.getElementById("preorder-form");
-    const feedback = document.getElementById("modal-feedback");
-    const submitBtn = document.getElementById("submit-order-btn");
-
-    function renderModalCart() {
-      cartItemsList.innerHTML = "";
-
-      if (cart.length === 0) {
-        cartItemsList.innerHTML = `<div class="cart-empty-msg">Your order is currently empty. Add items from the Merch section.</div>`;
-        checkoutArea.style.display = "none";
-        return;
-      }
-
-      checkoutArea.style.display = "block";
-      let totalEur = 0;
-
-      cart.forEach((entry, index) => {
-        const lineTotal = entry.price * entry.qty;
-        totalEur += lineTotal;
-        const preTag = entry.preOrder ? " · Pre-order" : "";
-
-        const row = document.createElement("div");
-        row.className = "cart-item-row";
-        row.innerHTML = `
-          <div class="cart-item-info">
-            <div class="cart-item-name">${entry.name} ${entry.size ? `(${entry.size})` : ""}</div>
-            <div class="cart-item-sub">${entry.price} € each · Subtotal: ${lineTotal} €${preTag}</div>
-          </div>
-          <div class="cart-item-controls">
-            <button type="button" class="qty-btn" data-action="dec" data-idx="${index}">-</button>
-            <span class="qty-val">${entry.qty}</span>
-            <button type="button" class="qty-btn" data-action="inc" data-idx="${index}">+</button>
-            <button type="button" class="remove-item-btn" data-action="del" data-idx="${index}" aria-label="Remove">&times;</button>
-          </div>
-        `;
-        cartItemsList.appendChild(row);
-      });
-
-      cartTotalAmount.textContent = `${totalEur} €`;
-    }
-
-    cartItemsList.addEventListener("click", (e) => {
-      const action = e.target.dataset.action;
-      if (!action) return;
-      const idx = parseInt(e.target.dataset.idx, 10);
-
-      if (action === "inc") {
-        cart[idx].qty += 1;
-      } else if (action === "dec") {
-        cart[idx].qty -= 1;
-        if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      } else if (action === "del") {
-        cart.splice(idx, 1);
-      }
-
-      updateCartUI();
-      renderModalCart();
-    });
-
-    function openOrderModal() {
-      feedback.classList.remove("visible");
-      renderModalCart();
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Confirm Order";
-      modal.classList.add("open");
-    }
-
-    function closeOrderModal() {
-      modal.classList.remove("open");
-    }
-
-    floatingCartBtn.addEventListener("click", openOrderModal);
-    headerCartBtn.addEventListener("click", openOrderModal);
-    document.getElementById("modal-close").addEventListener("click", closeOrderModal);
-    document.getElementById("close-after-success").addEventListener("click", closeOrderModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeOrderModal(); });
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (cart.length === 0) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
-
-      const totalEur = cart.reduce((sum, entry) => sum + (entry.price * entry.qty), 0);
-      const summaryLines = cart.map(entry =>
-        `- ${entry.qty}x ${entry.name}${entry.size ? ` (Talla ${entry.size})` : ""}${entry.preOrder ? " [PRE-ORDER]" : ""} = ${entry.price * entry.qty} €`
-      );
-
-      document.getElementById("input-order-details").value = summaryLines.join("\n");
-      document.getElementById("input-order-total").value = `${totalEur} € (+ envío si aplica)`;
-
-      const rawPhone = document.getElementById("buyer-phone").value.replace(/[^\d]/g, "");
-      const compactSummary = cart.map(entry =>
-        `${entry.qty}x ${entry.name}${entry.size ? ` (${entry.size})` : ""}`
-      ).join(", ");
-
-      const waText = `Hey! Muchas gracias por tu pedido (${compactSummary} — Total: ${totalEur} €), los Sløths te agradecemos mucho tu apoyo al rock independiente. En breve nos pondremos en contacto contigo para los detalles. Un abrazo leeeeento 🦥`;
-
-      document.getElementById("input-wa-reply").value = rawPhone
-        ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(waText)}`
-        : "No dejó WhatsApp";
-
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { "Accept": "application/json" }
-        });
-        if (res.ok) {
-          cart = [];
-          updateCartUI();
-          cartItemsList.innerHTML = "";
-          checkoutArea.style.display = "none";
-          feedback.classList.add("visible");
-          form.reset();
-        } else {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Error — Try Again";
-        }
-      } catch {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Error — Try Again";
-      }
-    });
-  </script>
-
-</body>
-</html>
+      const badgeHtml = item.preOrder ? `<span class="preorder-badge">PRE-
