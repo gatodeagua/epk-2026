@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLØTHS — Terraces | Listen Everywhere</title>
+  <meta name="description" content="Listen to Terraces by SLØTHS on Spotify, Apple Music, YouTube Music, YouTube, Bandcamp, SoundCloud, Deezer and Amazon Music.">
+
+  <!-- Open Graph para compartir en Instagram / WhatsApp / Redes -->
+  <meta property="og:title" content="SLØTHS — Terraces">
+  <meta property="og:description" content="Stream or download Terraces on your favorite platform.">
+  <meta property="og:image" content="https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png">
+  <meta property="og:url" content="https://sloths.music/terraces">
+  <meta property="og:type" content="music.album">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body, html {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0b0d;
+      color: #f2f2f2;
+      overflow-x: hidden;
+    }
+
+    /* FONDO ATMOSFÉRICO DESENFOCADO DE LA PORTADA */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ambient-bg::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background-image: url("https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png");
+      background-size: cover;
+      background-position: center;
+      filter: blur(42px) brightness(0.28) saturate(1.25);
+      transform: scale(1.12);
+    }
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(166, 89, 207, 0.14) 0%, rgba(11, 11, 13, 0.88) 78%);
+    }
+
+    @keyframes alarmPulse {
+      0%, 100% {
+        background-color: #b967e6;
+        box-shadow: 0 0 0 0 rgba(166, 89, 207, 0.75), 0 0 12px rgba(166, 89, 207, 0.9);
+      }
+      50% {
+        background-color: #5b2b78;
+        box-shadow: 0 0 0 6px rgba(166, 89, 207, 0), 0 0 4px rgba(91, 43, 120, 0.4);
+      }
+    }
+
+    /* CONTENEDOR PRINCIPAL CENTRADO */
+    .smartlink-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px 40px;
+    }
+
+    /* TARJETA ESTILO HYPEDDIT PRO */
+    .smartlink-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(16, 16, 20, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(166, 89, 207, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(166, 89, 207, 0.08);
+    }
+
+    /* CABECERA CON PORTADA */
+    .card-header {
+      padding: 26px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .cover-art {
+      width: 190px;
+      height: 190px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+      background: #18181d;
+    }
+    .cover-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .artist-tag {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #a659cf;
+      margin-bottom: 4px;
+    }
+
+    .release-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .release-subtitle {
+      font-size: 0.78rem;
+      color: #8e8e98;
+      margin-top: 6px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* REPRODUCTOR INTEGRADO DE PREVIEW (30s SNIPPETS) */
+    .preview-player-box {
+      padding: 16px 20px 8px;
+    }
+    .preview-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #999;
+      margin-bottom: 10px;
+    }
+    .preview-label i {
+      color: #a659cf;
+      font-size: 0.7rem;
+    }
+    .spotify-compact-embed {
+      width: 100%;
+      height: 152px;
+      border: none;
+      border-radius: 10px;
+      display: block;
+      background: #141418;
+    }
+
+    /* LISTA DE PLATAFORMAS */
+    .platforms-list {
+      padding: 12px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .platform-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      text-decoration: none;
+      color: #f2f2f2;
+      transition: all 0.22s ease;
+    }
+
+    .platform-row:hover {
+      background: rgba(166, 89, 207, 0.14);
+      border-color: #a659cf;
+      transform: translateY(-2px);
+    }
+
+    .platform-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .platform-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .platform-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .platform-cta {
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      border: 1px solid rgba(166, 89, 207, 0.55);
+      color: #a659cf;
+      background: transparent;
+      transition: all 0.22s ease;
+    }
+
+    .platform-row:hover .platform-cta {
+      background: #a659cf;
+      border-color: #a659cf;
+      color: #0b0b0d;
+    }
+
+    /* ENLACE INFERIOR A LA WEB OFICIAL */
+    .card-footer-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      background: rgba(11, 11, 13, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      text-decoration: none;
+      color: #ccc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .card-footer-link:hover {
+      color: #ffffff;
+      background: rgba(166, 89, 207, 0.12);
+    }
+    .mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #a659cf;
+      animation: alarmPulse 2.2s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @media (max-width: 480px) {
+      .smartlink-wrapper {
+        padding: 18px 12px 28px;
+      }
+      .cover-art {
+        width: 165px;
+        height: 165px;
+      }
+      .release-title {
+        font-size: 1.45rem;
+      }
+      .platform-row {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg"></div>
+
+  <main class="smartlink-wrapper">
+    <div class="smartlink-card">
+
+      <!-- PORTADA Y TÍTULO -->
+      <div class="card-header">
+        <div class="cover-art">
+          <img src="https://i.postimg.cc/wBQgrL5Y/SLOTHS-ALBUM-POST-IG.png" alt="SLØTHS — Terraces Cover">
+        </div>
+        <div class="artist-tag">SLØTHS</div>
+        <h1 class="release-title">Terraces</h1>
+        <p class="release-subtitle">Choose your music service</p>
+      </div>
+
+      <!-- REPRODUCTOR INTEGRADO DE PREVIEW -->
+      <div class="preview-player-box">
+        <div class="preview-label">
+          <i class="fa-solid fa-headphones"></i>
+          <span>Tracklist Preview</span>
+        </div>
+        <iframe
+          class="spotify-compact-embed"
+          src="https://open.spotify.com/embed/album/2azG6Ac6dywYm2NaNFpZcY?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="eager"
+          title="SLØTHS — Terraces Audio Preview">
+        </iframe>
+      </div>
+
+      <!-- LISTA DE PLATAFORMAS -->
+      <div class="platforms-list" id="platforms-list"></div>
+
+      <!-- VOLVER A LA WEB OFICIAL -->
+      <a href="https://sloths.music" class="card-footer-link">
+        <span class="mini-dot"></span>
+        <span>sloths.music · Official Site</span>
+      </a>
+
+    </div>
+  </main>
+
+  <script>
+    // Orden estratégico para España y Europa (Heavy Psych / Indie Rock)
+    const streamingPlatforms = [
+      {
+        name: "Spotify",
+        cta: "Play",
+        icon: "fa-brands fa-spotify",
+        color: "#1DB954",
+        url: "https://open.spotify.com/album/2azG6Ac6dywYm2NaNFpZcY?si=MPtaM5eKToKjK7PRyBwyOg"
+      },
+      {
+        name: "YouTube",
+        cta: "Watch",
+        icon: "fa-brands fa-youtube",
+        color: "#FF0000",
+        url: "https://www.youtube.com/watch?v=pE3_XudgJec&list=OLAK5uy_mcW_uxZrKdzm2kkY-Q2bDIYILx8xEfp28"
+      },
+      {
+        name: "YouTube Music",
+        cta: "Play",
+        icon: "fa-solid fa-circle-play",
+        color: "#FF0000",
+        url: "https://music.youtube.com/playlist?list=OLAK5uy_n9gKtuv4JywySZYGm6CHfcZ8wX7VUxAx8&si=DP9Leho9FmwUB3zP&drli=1"
+      },
+      {
+        name: "Bandcamp",
+        cta: "Listen / Buy",
+        icon: "fa-brands fa-bandcamp",
+        color: "#1DA0C3",
+        url: "https://slths.bandcamp.com/album/terraces"
+      },
+      {
+        name: "Amazon Music",
+        cta: "Play",
+        icon: "fa-brands fa-amazon",
+        color: "#00A8E1",
+        url: "https://music.amazon.com/albums/B0HGL9B2QX"
+      },
+      {
+        name: "Deezer",
+        cta: "Play",
+        icon: "fa-brands fa-deezer",
+        color: "#A238FF",
+        url: "https://www.deezer.com/album/1063022301"
+      },
+      {
+        name: "SoundCloud",
+        cta: "Play",
+        icon: "fa-brands fa-soundcloud",
+        color: "#FF5500",
+        url: "https://soundcloud.com/sloths-564340649/sets/terraces"
+      },
+      {
+        name: "Apple Music",
+        cta: "Play",
+        icon: "fa-brands fa-apple",
+        color: "#FA243C",
+        url: "https://music.apple.com/es/album/terraces/6805256000?l=en-GB"
+      }
+    ];
+
+    const listContainer = document.getElementById("platforms-list");
+
+    streamingPlatforms.forEach(platform => {
+      const link = document.createElement("a");
+      link.className = "platform-row";
+      link.href = platform.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      link.innerHTML = `
+        <div class="platform-left">
+          <div class="platform-icon" style="color: ${platform.color};">
+            <i class="${platform.icon}"></i>
+          </div>
+          <span class="platform-name">${platform.name}</span>
+        </div>
+        <span class="platform-cta">${platform.cta}</span>
+      `;
+
+      listContainer.appendChild(link);
+    });
+
+    // Limpia el ".html" de la barra de direcciones si alguien entra a /terraces.html
+    if (location.pathname.endsWith(".html")) {
+      history.replaceState(null, "", location.pathname.slice(0, -5));
+    }
+  </script>
+
+</body>
+</html>
